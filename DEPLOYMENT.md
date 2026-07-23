@@ -1,4 +1,4 @@
-# Deploying the SALOC Employee Portal (Render — free)
+# Deploying the Workforce-administration-portal (Render — free)
 
 This gets you a real public URL like `https://saloc-employee-portal.onrender.com`
 that you can open on any device — perfect for showing your manager without
@@ -24,7 +24,7 @@ database (Render offers a free Postgres tier too).
    ```
    git init
    git add .
-   git commit -m "Initial commit - SALOC Employee Portal"
+   git commit -m "Initial commit - Workforce-administration-portal"
    git branch -M main
    git remote add origin https://github.com/<your-username>/saloc-employee-portal.git
    git push -u origin main

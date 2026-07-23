@@ -64,10 +64,10 @@ def send_email(to_email, subject, html_body):
 
 def send_welcome_email(to_email, name, username, password, login_url, role_label):
     """Sends a login-credentials email to a new User account."""
-    subject = "Your SALOC Employee Portal login details"
+    subject = "Your Workforce-administration-portal login details"
     html_body = f"""
     <p>Hi {name},</p>
-    <p>An account has been created for you on the <strong>SALOC Employee Portal</strong>.</p>
+    <p>An account has been created for you on the <strong>Workforce-administration-portal</strong>.</p>
     <p>
         <strong>Username:</strong> {username}<br>
         <strong>Temporary Password:</strong> {password}<br>
