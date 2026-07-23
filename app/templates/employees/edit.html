@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Edit Employee - SALOC Employee Portal{% endblock %}
+
+{% block content %}
+<h3 class="mb-4">Edit Employee: {{ employee.name }}</h3>
+<div class="card p-4 bg-white">
+    {% include "employees/_form.html" with context %}
+</div>
+{% endblock %}

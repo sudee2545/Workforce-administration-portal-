@@ -1,0 +1,82 @@
+/* SALOC brand colors — deep industrial blue + amber accent,
+   fitting an electrical motors & automation dealer */
+:root {
+    --saloc-primary: #0b3d63;
+    --saloc-primary-dark: #082c48;
+    --saloc-accent: #f5a623;
+}
+
+body {
+    background-color: #f4f6f9;
+}
+
+.saloc-navbar {
+    background-color: var(--saloc-primary);
+}
+
+.saloc-logo-badge {
+    background-color: var(--saloc-accent);
+    color: var(--saloc-primary-dark);
+    font-weight: 800;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-saloc, .btn-primary.btn-saloc {
+    background-color: var(--saloc-primary);
+    border-color: var(--saloc-primary);
+}
+.btn-saloc:hover {
+    background-color: var(--saloc-primary-dark);
+    border-color: var(--saloc-primary-dark);
+}
+
+.card-stat {
+    border: none;
+    border-left: 5px solid var(--saloc-primary);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+
+.card-stat h2, .card-stat h4 {
+    color: var(--saloc-primary);
+    font-weight: 700;
+}
+
+.card {
+    border: none;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+
+.login-box {
+    max-width: 400px;
+    margin: 80px auto;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+}
+
+.badge-active {
+    background-color: #198754;
+}
+
+.badge-inactive {
+    background-color: #6c757d;
+}
+
+/* Responsive tweaks for smaller screens (mobile demo-friendly) */
+@media (max-width: 576px) {
+    .login-box {
+        margin: 30px 16px;
+        padding: 20px;
+    }
+    h3 {
+        font-size: 1.3rem;
+    }
+    .table-responsive table {
+        font-size: 0.85rem;
+    }
+}

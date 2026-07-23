@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}{{ employee.name }} - SALOC Employee Portal{% endblock %}
+
+{% block content %}
+<h3 class="mb-4">Employee Details</h3>
+
+<div class="card p-4 bg-white" style="max-width: 600px;">
+    <div class="d-flex align-items-center mb-3">
+        {% if employee.photo_filename %}
+        <img src="{{ url_for('static', filename='uploads/employee_photos/' + employee.photo_filename) }}"
+             class="rounded-circle me-3" width="72" height="72" style="object-fit:cover;">
+        {% else %}
+        <div class="rounded-circle bg-secondary text-white d-flex align-items-center justify-content-center me-3"
+             style="width:72px;height:72px;font-size:28px;">
+            {{ employee.name[0]|upper }}
+        </div>
+        {% endif %}
+        <div>
+            <h4 class="mb-0">{{ employee.name }}</h4>
+            <div class="text-muted">{{ employee.designation }}</div>
+        </div>
+    </div>
+
+    <table class="table table-borderless">
+        <tr><th>Email</th><td>{{ employee.email }}</td></tr>
+        <tr><th>Phone</th><td>{{ employee.phone or '-' }}</td></tr>
+        <tr><th>Department</th><td>{{ employee.department.name }}</td></tr>
+        <tr><th>Salary</th><td>{% if employee.salary %}₹{{ "%.2f"|format(employee.salary) }} / month{% else %}-{% endif %}</td></tr>
+        <tr><th>Date of Joining</th><td>{{ employee.date_of_joining }}</td></tr>
+        <tr><th>Status</th>
+            <td>
+                {% if employee.status == 'Active' %}
+                <span class="badge badge-active">Active</span>
+                {% else %}
+                <span class="badge badge-inactive">Inactive</span>
+                {% endif %}
+            </td>
+        </tr>
+    </table>
+
+    <div>
+        {% if current_user.is_admin %}
+        <a href="{{ url_for('employees.edit_employee', employee_id=employee.id) }}" class="btn btn-outline-primary">Edit</a>
+        {% endif %}
+        <a href="{{ url_for('reports.generate_payslip', employee_id=employee.id) }}" class="btn btn-outline-success">⬇ Download Payslip</a>
+        <a href="{{ url_for('attendance.history', employee_id=employee.id) }}" class="btn btn-outline-secondary">View Attendance</a>
+        <a href="{{ url_for('employees.list_employees') }}" class="btn btn-outline-secondary">Back to List</a>
+    </div>
+</div>
+{% endblock %}

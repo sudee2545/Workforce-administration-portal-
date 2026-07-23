@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Add User{% endblock %}
+
+{% block content %}
+<h3 class="mb-4">Add New User</h3>
+<div class="card p-4 bg-white" style="max-width: 500px;">
+    <form method="POST">
+        <div class="mb-3">
+            <label class="form-label">Username</label>
+            <input type="text" name="username" class="form-control" required
+                   value="{{ form_data.get('username', '') }}">
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Email (for sending login credentials)</label>
+            <input type="email" name="email" class="form-control" required
+                   value="{{ form_data.get('email', '') }}">
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Role</label>
+            <select name="role" class="form-select">
+                <option value="hr_viewer" {% if form_data.get('role') == 'hr_viewer' %}selected{% endif %}>HR Viewer (read-only)</option>
+                <option value="admin" {% if form_data.get('role') == 'admin' %}selected{% endif %}>Admin (full access)</option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input type="password" name="password" class="form-control" required>
+            <div class="form-text">At least 8 characters, one uppercase letter, one number.</div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Confirm Password</label>
+            <input type="password" name="confirm_password" class="form-control" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-saloc">Create User</button>
+        <a href="{{ url_for('users.list_users') }}" class="btn btn-outline-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

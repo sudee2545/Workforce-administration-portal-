@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Departments - SALOC Employee Portal{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h3>Departments</h3>
+    {% if current_user.is_admin %}
+    <a href="{{ url_for('departments.add_department') }}" class="btn btn-primary btn-saloc">+ Add Department</a>
+    {% endif %}
+</div>
+
+<div class="table-responsive">
+<table class="table table-hover bg-white">
+    <thead class="table-light">
+        <tr>
+            <th>Department Name</th>
+            <th>Employees</th>
+            {% if current_user.is_admin %}<th>Actions</th>{% endif %}
+        </tr>
+    </thead>
+    <tbody>
+        {% for dept, count in dept_data %}
+        <tr>
+            <td>{{ dept.name }}</td>
+            <td><span class="badge bg-secondary">{{ count }}</span></td>
+            {% if current_user.is_admin %}
+            <td>
+                <a href="{{ url_for('departments.edit_department', department_id=dept.id) }}" class="btn btn-sm btn-outline-primary">Edit</a>
+                <form method="POST" action="{{ url_for('departments.delete_department', department_id=dept.id) }}" class="d-inline"
+                      onsubmit="return confirm('Delete {{ dept.name }}?');">
+                    <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                </form>
+            </td>
+            {% endif %}
+        </tr>
+        {% else %}
+        <tr><td colspan="3" class="text-center text-muted">No departments yet.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+{% endblock %}

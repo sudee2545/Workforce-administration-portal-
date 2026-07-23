@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+instance/*.db
+venv/
+.vscode/
+app/static/uploads/employee_photos/*.jpg
+app/static/uploads/employee_photos/*.jpeg
+app/static/uploads/employee_photos/*.png
+!app/static/uploads/employee_photos/.gitkeep
+saloc.dbg
+.env

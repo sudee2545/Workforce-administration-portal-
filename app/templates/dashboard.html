@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - SALOC Employee Portal{% endblock %}
+
+{% block extra_head %}
+<script src="{{ url_for('static', filename='vendor/chartjs/chart.umd.min.js') }}"></script>
+{% endblock %}
+
+{% block content %}
+<h3 class="mb-4">Welcome to Workforce administration Dashboard</h3>
+
+<div class="row mb-4">
+    <div class="col-md-4 mb-3">
+        <div class="card card-stat p-3">
+            <div class="text-muted">Total Employees</div>
+            <h2>{{ total_employees }}</h2>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card card-stat p-3">
+            <div class="text-muted">Active Employees</div>
+            <h2>{{ active_employees }}</h2>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card card-stat p-3">
+            <div class="text-muted">Departments</div>
+            <h2>{{ total_departments }}</h2>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-7 mb-3">
+        <div class="card p-3">
+            <h5 class="mb-3">Employees per Department</h5>
+            <canvas id="deptChart" height="220"></canvas>
+        </div>
+    </div>
+    <div class="col-md-5 mb-3">
+        <div class="card p-3">
+            <h5 class="mb-3">Active vs Inactive</h5>
+            <canvas id="statusChart" height="220"></canvas>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12 mb-4">
+        <div class="card p-3">
+            <h5 class="mb-3">Recently Added Employees</h5>
+            <table class="table table-sm mb-0">
+                <thead>
+                    <tr><th>Name</th><th>Designation</th></tr>
+                </thead>
+                <tbody>
+                    {% for emp in recent_employees %}
+                    <tr>
+                        <td><a href="{{ url_for('employees.view_employee', employee_id=emp.id) }}">{{ emp.name }}</a></td>
+                        <td>{{ emp.designation }}</td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="2" class="text-muted">No employees added yet.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{% if current_user.is_admin %}
+<a href="{{ url_for('employees.add_employee') }}" class="btn btn-primary btn-saloc">+ Add New Employee</a>
+{% endif %}
+<a href="{{ url_for('reports.export_employees_excel') }}" class="btn btn-outline-success">⬇ Export Employee Report</a>
+
+<script>
+    const deptCtx = document.getElementById('deptChart');
+    new Chart(deptCtx, {
+        type: 'bar',
+        data: {
+            labels: {{ chart_labels|tojson }},
+            datasets: [{
+                label: 'Employees',
+                data: {{ chart_values|tojson }},
+                backgroundColor: '#0b3d63'
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: { legend: { display: false } },
+            scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } }
+        }
+    });
+
+    const statusCtx = document.getElementById('statusChart');
+    new Chart(statusCtx, {
+        type: 'doughnut',
+        data: {
+            labels: ['Active', 'Inactive'],
+            datasets: [{
+                data: [{{ active_employees }}, {{ inactive_employees }}],
+                backgroundColor: ['#198754', '#6c757d']
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: { legend: { position: 'bottom' } }
+        }
+    });
+</script>
+{% endblock %}

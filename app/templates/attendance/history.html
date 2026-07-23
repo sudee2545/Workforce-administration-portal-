@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Attendance History{% endblock %}
+
+{% block content %}
+<h3 class="mb-4">Attendance History</h3>
+
+<form method="GET" class="mb-4 d-flex" style="max-width: 400px;">
+    <select name="employee_id" class="form-select me-2" onchange="this.form.submit()">
+        <option value="">-- Select Employee --</option>
+        {% for emp in employees %}
+        <option value="{{ emp.id }}" {% if selected_employee and selected_employee.id == emp.id %}selected{% endif %}>
+            {{ emp.name }}
+        </option>
+        {% endfor %}
+    </select>
+</form>
+
+{% if selected_employee %}
+<div class="row mb-4">
+    <div class="col-md-4"><div class="card p-3 card-stat"><div class="text-muted">Present (last 60)</div><h4>{{ summary.Present }}</h4></div></div>
+    <div class="col-md-4"><div class="card p-3 card-stat"><div class="text-muted">Absent (last 60)</div><h4>{{ summary.Absent }}</h4></div></div>
+    <div class="col-md-4"><div class="card p-3 card-stat"><div class="text-muted">Leave (last 60)</div><h4>{{ summary.Leave }}</h4></div></div>
+</div>
+
+<table class="table table-sm bg-white">
+    <thead class="table-light"><tr><th>Date</th><th>Status</th></tr></thead>
+    <tbody>
+        {% for r in records %}
+        <tr>
+            <td>{{ r.date.strftime('%d %b %Y') }}</td>
+            <td>
+                {% if r.status == 'Present' %}<span class="badge bg-success">Present</span>
+                {% elif r.status == 'Absent' %}<span class="badge bg-danger">Absent</span>
+                {% else %}<span class="badge bg-warning text-dark">Leave</span>{% endif %}
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="2" class="text-muted text-center">No attendance records yet.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="text-muted">Select an employee above to view their attendance history.</p>
+{% endif %}
+{% endblock %}

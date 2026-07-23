@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Add Department{% endblock %}
+
+{% block content %}
+<h3 class="mb-4">Add Department</h3>
+<div class="card p-4 bg-white" style="max-width: 500px;">
+    <form method="POST">
+        <div class="mb-3">
+            <label class="form-label">Department Name</label>
+            <input type="text" name="name" class="form-control" required autofocus>
+        </div>
+        <button type="submit" class="btn btn-primary btn-saloc">Save</button>
+        <a href="{{ url_for('departments.list_departments') }}" class="btn btn-outline-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}
