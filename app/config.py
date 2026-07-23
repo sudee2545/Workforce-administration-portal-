@@ -26,7 +26,7 @@ class Config:
     # SECRET_KEY is used by Flask to secure sessions/cookies (login state).
     # In a real production app, this would come from an environment
     # variable, never hardcoded. For learning purposes, this is fine.
-    SECRET_KEY = os.environ.get("SECRET_KEY", "saloc-dev-secret-key-change-later")
+    SECRET_KEY = os.environ.get("SECRET_KEY", "Workforce-dev-secret-key-change-later")
 
     # Database: if a DATABASE_URL environment variable is set (e.g. a Neon
     # or Render Postgres connection string), use that — this is how the
@@ -41,7 +41,7 @@ class Config:
             _database_url = _database_url.replace("postgres://", "postgresql://", 1)
         SQLALCHEMY_DATABASE_URI = _database_url
     else:
-        SQLALCHEMY_DATABASE_URI = "sqlite:///" + os.path.join(BASE_DIR, "instance", "saloc.db")
+        SQLALCHEMY_DATABASE_URI = "sqlite:///" + os.path.join(BASE_DIR, "instance", "Workforce.db")
 
     # Disables a feature we don't need; avoids a console warning.
     SQLALCHEMY_TRACK_MODIFICATIONS = False

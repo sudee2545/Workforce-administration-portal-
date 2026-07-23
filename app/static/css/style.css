@@ -1,22 +1,22 @@
-/* SALOC brand colors — deep industrial blue + amber accent,
+/* Workforce brand colors — deep industrial blue + amber accent,
    fitting an electrical motors & automation dealer */
 :root {
-    --saloc-primary: #0b3d63;
-    --saloc-primary-dark: #082c48;
-    --saloc-accent: #f5a623;
+    --Workforce-primary: #0b3d63;
+    --Workforce-primary-dark: #082c48;
+    --Workforce-accent: #f5a623;
 }
 
 body {
     background-color: #f4f6f9;
 }
 
-.saloc-navbar {
-    background-color: var(--saloc-primary);
+.Workforce-navbar {
+    background-color: var(--Workforce-primary);
 }
 
-.saloc-logo-badge {
-    background-color: var(--saloc-accent);
-    color: var(--saloc-primary-dark);
+.Workforce-logo-badge {
+    background-color: var(--Workforce-accent);
+    color: var(--Workforce-primary-dark);
     font-weight: 800;
     width: 32px;
     height: 32px;
@@ -26,23 +26,23 @@ body {
     justify-content: center;
 }
 
-.btn-saloc, .btn-primary.btn-saloc {
-    background-color: var(--saloc-primary);
-    border-color: var(--saloc-primary);
+.btn-Workforce, .btn-primary.btn-Workforce {
+    background-color: var(--Workforce-primary);
+    border-color: var(--Workforce-primary);
 }
-.btn-saloc:hover {
-    background-color: var(--saloc-primary-dark);
-    border-color: var(--saloc-primary-dark);
+.btn-Workforce:hover {
+    background-color: var(--Workforce-primary-dark);
+    border-color: var(--Workforce-primary-dark);
 }
 
 .card-stat {
     border: none;
-    border-left: 5px solid var(--saloc-primary);
+    border-left: 5px solid var(--Workforce-primary);
     box-shadow: 0 1px 4px rgba(0,0,0,0.08);
 }
 
 .card-stat h2, .card-stat h4 {
-    color: var(--saloc-primary);
+    color: var(--Workforce-primary);
     font-weight: 700;
 }
 

@@ -1,6 +1,6 @@
 # Deploying the Workforce-administration-portal (Render — free)
 
-This gets you a real public URL like `https://saloc-employee-portal.onrender.com`
+This gets you a real public URL like `https://Workforce-administration-portal.onrender.com`
 that you can open on any device — perfect for showing your manager without
 needing your laptop connected or your dev server running.
 
@@ -18,7 +18,7 @@ database (Render offers a free Postgres tier too).
 ## Step 1 — Push the project to GitHub
 
 1. Create a free GitHub account if you don't have one: https://github.com
-2. Create a new repository (e.g. `saloc-employee-portal`) — keep it Public
+2. Create a new repository (e.g. `Workforce-administration-portal`) — keep it Public
    or Private, both work with Render's free tier.
 3. In VS Code terminal, inside your project folder:
    ```
@@ -26,7 +26,7 @@ database (Render offers a free Postgres tier too).
    git add .
    git commit -m "Initial commit - Workforce-administration-portal"
    git branch -M main
-   git remote add origin https://github.com/<your-username>/saloc-employee-portal.git
+   git remote add origin https://github.com/<your-username>/Workforce-administration-portal.git
    git push -u origin main
    ```
 
@@ -34,9 +34,9 @@ database (Render offers a free Postgres tier too).
 
 1. Go to https://render.com and sign up (you can sign up directly with GitHub).
 2. Click **New +** → **Web Service**.
-3. Connect your GitHub account and select the `saloc-employee-portal` repo.
+3. Connect your GitHub account and select the `Workforce-administration-portal` repo.
 4. Fill in these settings:
-   - **Name:** `saloc-employee-portal` (or anything you like — this becomes
+   - **Name:** `Workforce-administration-portal` (or anything you like — this becomes
      part of your URL)
    - **Region:** choose the one closest to you (e.g. Singapore)
    - **Branch:** `main`
@@ -76,7 +76,7 @@ a "Shell" tab for your service:
 
 Render shows your URL at the top of the service page, something like:
 ```
-https://saloc-employee-portal.onrender.com
+https://Workforce-administration-portal.onrender.com
 ```
 
 Open it, log in with `admin` / `Admin@123`, and you have a live demo you can

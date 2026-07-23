@@ -71,7 +71,7 @@ def export_employees_excel():
 
     log_activity("Exported employee report to Excel")
 
-    filename = f"SALOC_Employee_Report_{date.today().isoformat()}.xlsx"
+    filename = f"Workforce-administration-portal{date.today().isoformat()}.xlsx"
     return send_file(
         buffer,
         as_attachment=True,
@@ -93,7 +93,7 @@ def _build_payslip_pdf(employee):
     styles = getSampleStyleSheet()
     elements = []
 
-    elements.append(Paragraph("<b>SALOC Technologies Pvt Ltd</b>", styles["Title"]))
+    elements.append(Paragraph("<b>Workforce Technologies Pvt Ltd</b>", styles["Title"]))
     elements.append(Paragraph("Payslip", styles["Heading2"]))
     elements.append(Paragraph(f"Generated on: {date.today().strftime('%d %B %Y')}", styles["Normal"]))
     elements.append(Spacer(1, 12))

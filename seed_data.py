@@ -7,7 +7,7 @@ Run this ONCE to set up the database:
 It will:
 1. Create all database tables (if they don't exist)
 2. Create a default admin login (admin / admin123)
-3. Add sample departments relevant to SALOC (a motors/automation dealer)
+3. Add sample departments relevant to Workforce-administration-portal (a motors/automation dealer)
 4. Add a few sample employees so the dashboard isn't empty
 """
 
@@ -38,7 +38,7 @@ with app.app_context():
     else:
         print("ℹ️  hr_viewer user already exists, skipping.")
 
-    # --- Create departments relevant to SALOC's business ---
+    # --- Create departments relevant to Workforce's business ---
     department_names = ["Sales", "Service & Support", "Accounts", "Store & Logistics", "Administration"]
     dept_objects = {}
 
@@ -59,7 +59,7 @@ with app.app_context():
         sample_employees = [
             Employee(
                 name="Girish Kumar",
-                email="Girish.kumar@saloc.in",
+                email="Girish.kumar@Workforce.in",
                 phone="9880000333",
                 designation="Sales Executive",
                 department_id=dept_objects["Sales"].id,
@@ -69,7 +69,7 @@ with app.app_context():
             ),
             Employee(
                 name="Dhanvi Nair",
-                email="Dhanvi.nair@saloc.in",
+                email="Dhanvi.nair@Workforce.in",
                 phone="9880000016",
                 designation="Service Engineer",
                 department_id=dept_objects["Service & Support"].id,
@@ -79,7 +79,7 @@ with app.app_context():
             ),
             Employee(
                 name="Karthik Rao",
-                email="Karthik.rao@saloc.in",
+                email="Karthik.rao@Workforce.in",
                 phone="9880000017",
                 designation="Accountant",
                 department_id=dept_objects["Accounts"].id,

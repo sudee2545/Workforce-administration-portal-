@@ -1,8 +1,8 @@
 # Workforce administration portal  (v2 — Manager Demo Edition)
 
-A full-stack web application built with **Flask** for SALOC Technologies
+A full-stack web application built with **Flask** for Workforce Technologies
 Pvt Ltd (industrial electric motors & automation dealer, Bangalore —
-www.saloc.in) to manage employee records.
+www.Workforce.in) to manage employee records.
 
 ## What's new in v2
 
@@ -45,13 +45,13 @@ Workforce-administration-portal/
     │   └── activity.py                 # /activity (audit trail)
     ├── templates/                   # One subfolder per feature, mirrors routes/
     └── static/
-        ├── css/style.css              # SALOC brand styling
+        ├── css/style.css              # Workforce brand styling
         └── uploads/employee_photos/    # Uploaded employee photos (gitignored)
 ```
 
 ## How to run in VS Code
 
-1. Open the `saloc-employee-portal` folder in VS Code.
+1. Open the `Workforce-administration-portal` folder in VS Code.
 2. Create and activate a virtual environment:
    ```
    python -m venv venv

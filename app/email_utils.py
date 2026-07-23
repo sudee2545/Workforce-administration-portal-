@@ -75,6 +75,6 @@ def send_welcome_email(to_email, name, username, password, login_url, role_label
     </p>
     <p>You can log in here: <a href="{login_url}">{login_url}</a></p>
     <p>For security, please log in and change your password as soon as possible.</p>
-    <p>— SALOC Technologies Pvt Ltd</p>
+    <p>— Workforce-administration-portal</p>
     """
     return send_email(to_email, subject, html_body)
