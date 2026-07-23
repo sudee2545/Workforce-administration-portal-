@@ -1,14 +1,16 @@
 """
 routes/users.py
 -----------------
-Lets an Admin create additional login accounts (e.g. an HR Viewer
-account for someone who should only view data, not edit it).
+Admin-only management of login accounts (Admin / HR Viewer / Employee).
+Employee-role accounts are normally created automatically when an
+Employee record is added (see routes/employees.py) — this page is
+mainly for managing Admin/HR Viewer logins directly.
 """
 
 from flask import Blueprint, render_template, request, redirect, url_for, flash
 from flask_login import login_required, current_user
 from app import db
-from app.models import User
+from app.models import User, ActivityLog
 from app.utils import admin_required, log_activity, validate_password
 from app.email_utils import send_welcome_email
 
@@ -87,12 +89,20 @@ def add_user():
 @login_required
 @admin_required
 def delete_user(user_id):
-    if user_id == current_user.id:
+    user = User.query.get_or_404(user_id)
+
+    if user.id == current_user.id:
         flash("You can't delete your own account while logged in.", "danger")
         return redirect(url_for("users.list_users"))
 
-    user = User.query.get_or_404(user_id)
     username = user.username
+
+    # Delete this user's activity log entries FIRST. Postgres enforces
+    # a foreign key from activity_log.user_id -> user.id, so deleting
+    # the user while log rows still point at them raises an
+    # IntegrityError (ForeignKeyViolation) — this line prevents that.
+    ActivityLog.query.filter_by(user_id=user.id).delete()
+
     db.session.delete(user)
     db.session.commit()
     log_activity(f"Deleted user '{username}'")
